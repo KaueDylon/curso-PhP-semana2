@@ -16,7 +16,7 @@ class Carrinho
         foreach ($this->itens as $produtos){
             $total += $produtos->getProduto()->getPreco() * $produtos->getQuantidade() ;      }
 
-        $total = $total - ($total * (float)$formaPagamento->value);
+        $total = $total - ($total * $formaPagamento->value);
 
        return  $total;
     }

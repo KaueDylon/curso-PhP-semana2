@@ -7,7 +7,7 @@ include "EnumPagamento.php";
 include "EstoqueException.php";
 
 $produto1 = new Produto("Mouse", 10, 10);
-$produto2 = new Produto("Teclado", 15, 1);
+$produto2 = new Produto("Teclado", 15, 10);
 
 $itens = [ ];
 
@@ -20,7 +20,7 @@ $cart = new Carrinho($itens);
 $cart->adicionarProduto($produto2, 1); //30
 
 try {
-    $cart->adicionarProduto($produto1, 11); //10
+    $cart->adicionarProduto($produto1, 1); //10
 } catch (EstoqueException $e){
     echo $e->getMessage();
 }
